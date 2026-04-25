@@ -1,0 +1,116 @@
+/* ALERT CONTAINER */
+
+.alerts-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+
+/* ALERT CARD */
+
+.alert-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 18px 20px;
+
+  background: rgba(255,255,255,0.05);
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.08);
+
+  transition: 0.3s;
+}
+
+.alert-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 18px rgba(59,130,246,0.3);
+}
+
+
+/* LEFT */
+
+.alert-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+
+/* MESSAGE */
+
+.alert-message {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.alert-camera {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+
+/* TIME */
+
+.alert-time {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+
+/* RADAR INDICATOR */
+
+.alert-radar {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  position: relative;
+}
+
+
+/* CRITICAL */
+
+.alert-radar.critical {
+  background: #ef4444;
+}
+
+.alert-radar.critical::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #ef4444;
+  animation: radarPulse 1.5s infinite;
+}
+
+
+/* WARNING */
+
+.alert-radar.warning {
+  background: #f59e0b;
+  box-shadow: 0 0 8px #f59e0b;
+}
+
+
+/* INFO */
+
+.alert-radar.info {
+  background: #3b82f6;
+  box-shadow: 0 0 8px #3b82f6;
+}
+
+
+/* ANIMATION */
+
+@keyframes radarPulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
